@@ -1,0 +1,67 @@
+# Node.js dependencies
+node_modules/
+
+# Environment files (sensitive data)
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+lerna-debug.log*
+
+# Runtime files
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directories
+coverage/
+.nyc_output/
+lib-cov/
+
+# Build or output folders
+build/
+dist/
+out/
+
+# Package caches and other state
+.cache/
+.parcel-cache/
+.yarn-integrity
+.npm
+.eslintcache
+
+# Editor / IDE configs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+._*
+
+# Optional history files
+.node_repl_history
+
+# Packaged archives
+*.tgz
+
+# Other dependency dirs
+jspm_packages/
+bower_components/
+web_modules/
+
+# Framework-specific build output
+.next/
+.nuxt/
+.vuepress/dist/
+.serverless/

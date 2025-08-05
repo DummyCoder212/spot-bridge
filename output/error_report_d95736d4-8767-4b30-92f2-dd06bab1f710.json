@@ -1,0 +1,208 @@
+{
+  "id": "d95736d4-8767-4b30-92f2-dd06bab1f710",
+  "timestamp": "2025-08-05T13:04:07.855Z",
+  "stats": {
+    "totalRecords": 30,
+    "successCount": 0,
+    "errorCount": 30,
+    "warningCount": 0
+  },
+  "errors": [
+    {
+      "recordIndex": 0,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 2, Column \"Jurisdiction (Dropdown)\" (H2): Invalid value 'Canada'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 1,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 3, Column \"Jurisdiction (Dropdown)\" (H3): Invalid value 'Canada'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 2,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 4, Column \"Jurisdiction (Dropdown)\" (H4): Invalid value 'EU'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 3,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 5, Column \"Jurisdiction (Dropdown)\" (H5): Invalid value 'UK'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 4,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 6, Column \"Jurisdiction (Dropdown)\" (H6): Invalid value 'Canada'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 5,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 7, Column \"Jurisdiction (Dropdown)\" (H7): Invalid value 'Singapore'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 6,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 8, Column \"Jurisdiction (Dropdown)\" (H8): Invalid value 'India'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 7,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 9, Column \"Jurisdiction (Dropdown)\" (H9): Invalid value 'Singapore'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 8,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 10, Column \"Jurisdiction (Dropdown)\" (H10): Invalid value 'EU'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 9,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 11, Column \"Jurisdiction (Dropdown)\" (H11): Invalid value 'EU'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 10,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 12, Column \"Jurisdiction (Dropdown)\" (H12): Invalid value 'US'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 11,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 13, Column \"Jurisdiction (Dropdown)\" (H13): Invalid value 'Singapore'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 12,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 14, Column \"Jurisdiction (Dropdown)\" (H14): Invalid value 'Singapore'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 13,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 15, Column \"Jurisdiction (Dropdown)\" (H15): Invalid value 'EU'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 14,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 16, Column \"Jurisdiction (Dropdown)\" (H16): Invalid value 'India'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 15,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 17, Column \"Jurisdiction (Dropdown)\" (H17): Invalid value 'US'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 16,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 18, Column \"Jurisdiction (Dropdown)\" (H18): Invalid value 'India'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 17,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 19, Column \"Jurisdiction (Dropdown)\" (H19): Invalid value 'US'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 18,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 20, Column \"Jurisdiction (Dropdown)\" (H20): Invalid value 'US'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 19,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 21, Column \"Jurisdiction (Dropdown)\" (H21): Invalid value 'Canada'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 20,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 22, Column \"Jurisdiction (Dropdown)\" (H22): Invalid value 'India'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 21,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 23, Column \"Jurisdiction (Dropdown)\" (H23): Invalid value 'UK'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 22,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 24, Column \"Jurisdiction (Dropdown)\" (H24): Invalid value 'Canada'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 23,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 25, Column \"Jurisdiction (Dropdown)\" (H25): Invalid value 'Canada'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 24,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 26, Column \"Jurisdiction (Dropdown)\" (H26): Invalid value 'Singapore'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 25,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 27, Column \"Jurisdiction (Dropdown)\" (H27): Invalid value 'India'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 26,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 28, Column \"Jurisdiction (Dropdown)\" (H28): Invalid value 'UK'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 27,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 29, Column \"Jurisdiction (Dropdown)\" (H29): Invalid value 'Canada'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 28,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 30, Column \"Jurisdiction (Dropdown)\" (H30): Invalid value 'UK'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 29,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 31, Column \"Jurisdiction (Dropdown)\" (H31): Invalid value 'Canada'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    }
+  ],
+  "warnings": [],
+  "summary": {
+    "topErrors": [
+      {
+        "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 2, Column \"Jurisdiction (Dropdown)\" (H2): Invalid value 'Canada'. Valid options: EMEA, APAC",
+        "count": 1
+      },
+      {
+        "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 3, Column \"Jurisdiction (Dropdown)\" (H3): Invalid value 'Canada'. Valid options: EMEA, APAC",
+        "count": 1
+      },
+      {
+        "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 4, Column \"Jurisdiction (Dropdown)\" (H4): Invalid value 'EU'. Valid options: EMEA, APAC",
+        "count": 1
+      },
+      {
+        "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 5, Column \"Jurisdiction (Dropdown)\" (H5): Invalid value 'UK'. Valid options: EMEA, APAC",
+        "count": 1
+      },
+      {
+        "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 6, Column \"Jurisdiction (Dropdown)\" (H6): Invalid value 'Canada'. Valid options: EMEA, APAC",
+        "count": 1
+      },
+      {
+        "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 7, Column \"Jurisdiction (Dropdown)\" (H7): Invalid value 'Singapore'. Valid options: EMEA, APAC",
+        "count": 1
+      },
+      {
+        "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 8, Column \"Jurisdiction (Dropdown)\" (H8): Invalid value 'India'. Valid options: EMEA, APAC",
+        "count": 1
+      },
+      {
+        "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 9, Column \"Jurisdiction (Dropdown)\" (H9): Invalid value 'Singapore'. Valid options: EMEA, APAC",
+        "count": 1
+      },
+      {
+        "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 10, Column \"Jurisdiction (Dropdown)\" (H10): Invalid value 'EU'. Valid options: EMEA, APAC",
+        "count": 1
+      },
+      {
+        "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 11, Column \"Jurisdiction (Dropdown)\" (H11): Invalid value 'EU'. Valid options: EMEA, APAC",
+        "count": 1
+      }
+    ],
+    "topWarnings": []
+  }
+}

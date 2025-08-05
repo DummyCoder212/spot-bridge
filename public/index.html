@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpotDraft Data Processor</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f5f5;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem 0;
+        text-align: center;
+        margin-bottom: 2rem;
+        border-radius: 10px;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+
+      .upload-section {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #555;
+      }
+
+      input[type="file"] {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px dashed #ddd;
+        border-radius: 5px;
+        background: #f9f9f9;
+      }
+
+      .btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: transform 0.2s;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .results-section {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+        display: none;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .stat-card {
+        background: #f8f9fa;
+        padding: 1rem;
+        border-radius: 8px;
+        text-align: center;
+        border-left: 4px solid #667eea;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #667eea;
+      }
+
+      .stat-label {
+        color: #666;
+        margin-top: 0.5rem;
+      }
+
+      .error-section,
+      .warning-section {
+        margin-top: 2rem;
+        padding: 1rem;
+        border-radius: 5px;
+      }
+
+      .error-section {
+        background: #fee;
+        border-left: 4px solid #e74c3c;
+      }
+
+      .warning-section {
+        background: #fff3cd;
+        border-left: 4px solid #f39c12;
+      }
+
+      .error-list,
+      .warning-list {
+        max-height: 300px;
+        overflow-y: auto;
+        margin-top: 1rem;
+      }
+
+      .error-item,
+      .warning-item {
+        padding: 0.5rem;
+        margin-bottom: 0.5rem;
+        background: white;
+        border-radius: 3px;
+        font-size: 0.9rem;
+      }
+
+      .download-section {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+      }
+
+      .loading {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .spinner {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #f3f3f3;
+        border-top: 2px solid #667eea;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .preview-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+
+      .preview-table th,
+      .preview-table td {
+        padding: 0.75rem;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .preview-table th {
+        background: #f8f9fa;
+        font-weight: 600;
+      }
+
+      .preview-table tr:hover {
+        background: #f5f5f5;
+      }
+
+      .status-badge {
+        padding: 0.25rem 0.5rem;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .status-success {
+        background: #d4edda;
+        color: #155724;
+      }
+
+      .status-error {
+        background: #f8d7da;
+        color: #721c24;
+      }
+
+      .status-warning {
+        background: #fff3cd;
+        color: #856404;
+      }
+
+      .json-textarea {
+        width: 100%;
+        height: 200px;
+        padding: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-family: "Courier New", monospace;
+        font-size: 0.9rem;
+        resize: vertical;
+      }
+
+      .toggle-section {
+        margin-top: 1rem;
+      }
+
+      .toggle-btn {
+        background: #f8f9fa;
+        border: 1px solid #ddd;
+        padding: 0.5rem 1rem;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-right: 0.5rem;
+      }
+
+      .toggle-btn:hover {
+        background: #e9ecef;
+      }
+
+      .section-content {
+        margin-top: 1rem;
+        display: none;
+      }
+
+      .section-content.active {
+        display: block;
+      }
+
+      @media (max-width: 768px) {
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .download-section {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>SpotDraft Data Processor</h1>
+        <p class="subtitle">
+          Upload and process your mapping data with intelligent field
+          transformation
+        </p>
+      </header>
+
+      <div class="upload-section">
+        <h2>Upload Mapping Data</h2>
+        <p>Select your mapping.json file to process the contract data</p>
+
+        <div class="form-group">
+          <label for="fileInput">Choose mapping.json file:</label>
+          <input type="file" id="fileInput" accept=".json" />
+        </div>
+
+        <div class="form-group">
+          <label for="jsonInput">Or paste JSON data:</label>
+          <textarea
+            id="jsonInput"
+            class="json-textarea"
+            placeholder="Paste your mapping JSON data here..."
+          ></textarea>
+        </div>
+
+        <button id="processBtn" class="btn">
+          <span id="processText">Process Data</span>
+          <div id="processSpinner" class="spinner" style="display: none"></div>
+        </button>
+      </div>
+
+      <div id="resultsSection" class="results-section">
+        <h2>Processing Results</h2>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div id="totalRecords" class="stat-number">0</div>
+            <div class="stat-label">Total Records</div>
+          </div>
+          <div class="stat-card">
+            <div id="successCount" class="stat-number">0</div>
+            <div class="stat-label">Successful</div>
+          </div>
+          <div class="stat-card">
+            <div id="errorCount" class="stat-number">0</div>
+            <div class="stat-label">Errors</div>
+          </div>
+          <div class="stat-card">
+            <div id="warningCount" class="stat-number">0</div>
+            <div class="stat-label">Warnings</div>
+          </div>
+        </div>
+
+        <div class="download-section">
+          <button id="downloadExcel" class="btn">Download Excel</button>
+          <button id="downloadCSV" class="btn">Download CSV</button>
+          <button id="downloadErrorReport" class="btn">
+            Download Error Report
+          </button>
+        </div>
+
+        <div class="toggle-section">
+          <button class="toggle-btn" onclick="toggleSection('preview')">
+            Preview Data
+          </button>
+          <button class="toggle-btn" onclick="toggleSection('errors')">
+            View Errors
+          </button>
+          <button class="toggle-btn" onclick="toggleSection('warnings')">
+            View Warnings
+          </button>
+        </div>
+
+        <div id="previewSection" class="section-content">
+          <h3>Data Preview</h3>
+          <div id="previewContent"></div>
+        </div>
+
+        <div id="errorsSection" class="section-content">
+          <h3>Errors</h3>
+          <div id="errorsContent"></div>
+        </div>
+
+        <div id="warningsSection" class="section-content">
+          <h3>Warnings</h3>
+          <div id="warningsContent"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const API_BASE = "http://localhost:3000";
+      let currentProcessingId = null;
+
+      // File input handler
+      document
+        .getElementById("fileInput")
+        .addEventListener("change", function (e) {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              try {
+                const jsonData = JSON.parse(e.target.result);
+                document.getElementById("jsonInput").value = JSON.stringify(
+                  jsonData,
+                  null,
+                  2
+                );
+              } catch (error) {
+                alert("Invalid JSON file: " + error.message);
+              }
+            };
+            reader.readAsText(file);
+          }
+        });
+
+      // Process button handler
+      document
+        .getElementById("processBtn")
+        .addEventListener("click", async function () {
+          const jsonInput = document.getElementById("jsonInput").value.trim();
+
+          if (!jsonInput) {
+            alert("Please upload a file or paste JSON data");
+            return;
+          }
+
+          try {
+            const mappingData = JSON.parse(jsonInput);
+            await processData(mappingData);
+          } catch (error) {
+            alert("Invalid JSON data: " + error.message);
+          }
+        });
+
+      // Process data function
+      async function processData(mappingData) {
+        const btn = document.getElementById("processBtn");
+        const text = document.getElementById("processText");
+        const spinner = document.getElementById("processSpinner");
+
+        // Show loading state
+        btn.disabled = true;
+        text.textContent = "Processing...";
+        spinner.style.display = "inline-block";
+
+        try {
+          const response = await fetch(`${API_BASE}/process`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(mappingData),
+          });
+
+          const result = await response.json();
+
+          if (!response.ok) {
+            throw new Error(result.error || "Processing failed");
+          }
+
+          currentProcessingId = result.processingId;
+          displayResults(result);
+          await loadPreviewData();
+          await loadErrorData();
+        } catch (error) {
+          alert("Processing failed: " + error.message);
+        } finally {
+          // Reset button state
+          btn.disabled = false;
+          text.textContent = "Process Data";
+          spinner.style.display = "none";
+        }
+      }
+
+      // Display results
+      function displayResults(result) {
+        const resultsSection = document.getElementById("resultsSection");
+        resultsSection.style.display = "block";
+
+        // Update stats
+        document.getElementById("totalRecords").textContent =
+          result.stats.totalRecords;
+        document.getElementById("successCount").textContent =
+          result.stats.successCount;
+        document.getElementById("errorCount").textContent =
+          result.stats.errorCount;
+        document.getElementById("warningCount").textContent =
+          result.stats.warningCount;
+
+        // Setup download buttons
+        setupDownloadButtons(result.processingId);
+      }
+
+      // Setup download buttons
+      function setupDownloadButtons(processingId) {
+        document.getElementById("downloadExcel").onclick = () =>
+          downloadFile(processingId, "xlsx");
+        document.getElementById("downloadCSV").onclick = () =>
+          downloadFile(processingId, "csv");
+        document.getElementById("downloadErrorReport").onclick = () =>
+          downloadErrorReport(processingId);
+      }
+
+      // Download file
+      async function downloadFile(processingId, format) {
+        try {
+          const response = await fetch(
+            `${API_BASE}/download/${processingId}?format=${format}`
+          );
+
+          if (!response.ok) {
+            throw new Error("Download failed");
+          }
+
+          const blob = await response.blob();
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `processed_data_${processingId}.${format}`;
+          a.click();
+          window.URL.revokeObjectURL(url);
+        } catch (error) {
+          alert("Download failed: " + error.message);
+        }
+      }
+
+      // Download error report
+      async function downloadErrorReport(processingId) {
+        try {
+          const response = await fetch(`${API_BASE}/errors/${processingId}`);
+          const errorReport = await response.json();
+
+          const blob = new Blob([JSON.stringify(errorReport, null, 2)], {
+            type: "application/json",
+          });
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `error_report_${processingId}.json`;
+          a.click();
+          window.URL.revokeObjectURL(url);
+        } catch (error) {
+          alert("Error report download failed: " + error.message);
+        }
+      }
+
+      // Load preview data
+      async function loadPreviewData() {
+        if (!currentProcessingId) return;
+
+        try {
+          const response = await fetch(
+            `${API_BASE}/preview/${currentProcessingId}?limit=5`
+          );
+          const preview = await response.json();
+
+          const previewContent = document.getElementById("previewContent");
+
+          if (preview.sampleRecords && preview.sampleRecords.length > 0) {
+            let html = '<table class="preview-table"><thead><tr>';
+            html +=
+              "<th>Record</th><th>Status</th><th>Errors</th><th>Warnings</th><th>Error Columns</th><th>Sample Data</th>";
+            html += "</tr></thead><tbody>";
+
+            preview.sampleRecords.forEach((record, index) => {
+              const status = record.hasErrors
+                ? "error"
+                : record.hasWarnings
+                ? "warning"
+                : "success";
+
+              const statusText = record.hasErrors
+                ? "Has Errors"
+                : record.hasWarnings
+                ? "Has Warnings"
+                : "Success";
+
+              // Show which columns have errors
+              const errorColumns = Object.keys(record.cellErrors || {}).join(
+                ", "
+              );
+              const warningColumns = Object.keys(
+                record.cellWarnings || {}
+              ).join(", ");
+              const problemColumns = errorColumns
+                ? `❌ ${errorColumns}`
+                : warningColumns
+                ? `⚠️ ${warningColumns}`
+                : "None";
+
+              // Show sample of processed data
+              const sampleData = Object.entries(record.processedData || {})
+                .slice(0, 2)
+                .map(([key, value]) => {
+                  const hasError = record.cellErrors?.[key];
+                  const hasWarning = record.cellWarnings?.[key];
+                  const indicator = hasError ? "❌" : hasWarning ? "⚠️" : "✅";
+                  return `${indicator} ${key}: ${String(value).substring(
+                    0,
+                    20
+                  )}${String(value).length > 20 ? "..." : ""}`;
+                })
+                .join("<br/>");
+
+              html += `<tr>
+                            <td>#${record.recordIndex + 1}</td>
+                            <td><span class="status-badge status-${status}">${statusText}</span></td>
+                            <td>${record.errorCount}</td>
+                            <td>${record.warningCount}</td>
+                            <td style="font-size: 0.8rem;">${problemColumns}</td>
+                            <td style="font-size: 0.8rem;">${sampleData}</td>
+                        </tr>`;
+            });
+
+            html += "</tbody></table>";
+
+            // Add legend
+            html += `<div style="margin-top: 1rem; font-size: 0.8rem; color: #666;">
+               <strong>Legend:</strong> ✅ = Clean data, ❌ = Error, ⚠️ = Warning
+             </div>`;
+
+            previewContent.innerHTML = html;
+          } else {
+            previewContent.innerHTML = "<p>No preview data available</p>";
+          }
+        } catch (error) {
+          console.error("Failed to load preview data:", error);
+        }
+      }
+
+      // Load error data
+      async function loadErrorData() {
+        if (!currentProcessingId) return;
+
+        try {
+          const response = await fetch(
+            `${API_BASE}/errors/${currentProcessingId}`
+          );
+          const errorReport = await response.json();
+
+          // Display errors
+          const errorsContent = document.getElementById("errorsContent");
+          if (errorReport.errors && errorReport.errors.length > 0) {
+            let html = '<div class="error-list">';
+            errorReport.errors.slice(0, 20).forEach((error, index) => {
+              const locationInfo = error.location
+                ? `<div style="background: #ffebee; padding: 0.5rem; border-radius: 4px; margin-bottom: 0.5rem;">
+                      <strong style="color: #c62828;">📍 EXACT LOCATION:</strong><br/>
+                      <span style="font-family: monospace; color: #1565c0;">${
+                        error.location
+                      }</span>
+                      ${
+                        error.cellAddress
+                          ? `<br/><strong>Excel Cell:</strong> <span style="font-family: monospace; background: #e3f2fd; padding: 2px 6px; border-radius: 3px;">${error.cellAddress}</span>`
+                          : ""
+                      }
+                    </div>`
+                : "";
+
+              const columnInfo = error.column
+                ? `<strong style="color: #e74c3c;">Column:</strong> ${error.column}<br/>`
+                : "";
+              const fieldInfo = error.field
+                ? `<strong>Field:</strong> ${error.field}<br/>`
+                : "";
+              const originalValue = error.originalValue
+                ? `<strong>Original Value:</strong> <code style="background: #f5f5f5; padding: 2px 4px; border-radius: 3px;">"${error.originalValue}"</code><br/>`
+                : "";
+
+              html += `<div class="error-item" style="border-left: 4px solid #f44336; margin-bottom: 1rem;">
+                              <div style="background: #ffebee; padding: 0.75rem; border-radius: 0 4px 4px 0;">
+                                <strong style="color: #c62828;">❌ ERROR #${
+                                  index + 1
+                                }</strong>
+                                ${
+                                  error.rowNumber
+                                    ? `<span style="float: right; background: #f44336; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem;">Row ${error.rowNumber}</span>`
+                                    : ""
+                                }
+                              </div>
+                              <div style="padding: 1rem;">
+                                ${locationInfo}
+                                ${columnInfo}
+                                ${fieldInfo}
+                                ${originalValue}
+                                <div style="background: #fff3e0; padding: 0.75rem; border-radius: 4px; border-left: 3px solid #ff9800;">
+                                  <strong>Error Details:</strong><br/>
+                                  <span style="color: #bf360c; font-weight: 500;">${
+                                    error.error || error.message
+                                  }</span>
+                                </div>
+                              </div>
+                          </div>`;
+            });
+            html += "</div>";
+            if (errorReport.errors.length > 20) {
+              html += `<div style="background: #e8f5e8; padding: 1rem; border-radius: 8px; border-left: 4px solid #4caf50;">
+                 <strong>📊 Showing 20 of ${errorReport.errors.length} errors</strong><br/>
+                 <em>Download the full error report for complete details and exact locations for all errors.</em>
+               </div>`;
+            }
+            errorsContent.innerHTML = html;
+          } else {
+            errorsContent.innerHTML =
+              "<div style='text-align: center; padding: 2rem; background: #e8f5e8; border-radius: 8px; color: #2e7d32;'><h3>🎉 No errors found!</h3><p>All data processed successfully.</p></div>";
+          }
+
+          // Display warnings
+          const warningsContent = document.getElementById("warningsContent");
+          if (errorReport.warnings && errorReport.warnings.length > 0) {
+            let html = '<div class="warning-list">';
+            errorReport.warnings.slice(0, 20).forEach((warning, index) => {
+              const columnInfo = warning.column
+                ? `<strong style="color: #f39c12;">Column: ${warning.column}</strong><br/>`
+                : "";
+              const fieldInfo = warning.field
+                ? `Field: ${warning.field}<br/>`
+                : "";
+              const originalValue = warning.originalValue
+                ? `Original: "${warning.originalValue}"<br/>`
+                : "";
+
+              html += `<div class="warning-item">
+                             <strong>⚠️ Record ${
+                               warning.recordIndex + 1
+                             }:</strong><br/>
+                             ${columnInfo}
+                             ${fieldInfo}
+                             ${originalValue}
+                             <span style="color: #856404;">${
+                               warning.warning || warning.message
+                             }</span>
+                         </div>`;
+            });
+            html += "</div>";
+            if (errorReport.warnings.length > 20) {
+              html += `<p><em>Showing 20 of ${errorReport.warnings.length} warnings. Download full report for complete details.</em></p>`;
+            }
+            warningsContent.innerHTML = html;
+          } else {
+            warningsContent.innerHTML = "<p>No warnings found! 👍</p>";
+          }
+        } catch (error) {
+          console.error("Failed to load error data:", error);
+        }
+      }
+
+      // Toggle section visibility
+      function toggleSection(sectionName) {
+        const section = document.getElementById(sectionName + "Section");
+        const isActive = section.classList.contains("active");
+
+        // Hide all sections
+        document
+          .querySelectorAll(".section-content")
+          .forEach((s) => s.classList.remove("active"));
+
+        // Show selected section if it wasn't active
+        if (!isActive) {
+          section.classList.add("active");
+        }
+      }
+
+      // Check server health on page load
+      window.addEventListener("load", async function () {
+        try {
+          const response = await fetch(`${API_BASE}/`);
+          if (response.ok) {
+            console.log("Server is healthy");
+          } else {
+            console.warn("Server health check failed");
+          }
+        } catch (error) {
+          console.error("Cannot connect to server:", error);
+          alert(
+            "Cannot connect to the processing server. Please make sure the server is running on port 3000."
+          );
+        }
+      });
+    </script>
+  </body>
+</html>

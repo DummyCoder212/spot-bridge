@@ -1,0 +1,36 @@
+{
+  "id": "1073fceb-f644-4e45-a2a6-edd3341f3d24",
+  "timestamp": "2025-08-05T11:32:14.131Z",
+  "stats": {
+    "totalRecords": 9,
+    "successCount": 8,
+    "errorCount": 2,
+    "warningCount": 0
+  },
+  "errors": [
+    {
+      "recordIndex": 0,
+      "error": "Effective Date: ❌ DATE ERROR at Row 2, Column \"Effective Date\" (H2): Invalid date format '12'. Expected format: YYYY-MM-DD (e.g., 2024-12-25)",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 0,
+      "error": "Contract Owner: ❌ EMAIL ERROR at Row 2, Column \"Contract Owner\" (Y2): Invalid email format 'senioruser'. Expected format: user@domain.com",
+      "type": "record_error"
+    }
+  ],
+  "warnings": [],
+  "summary": {
+    "topErrors": [
+      {
+        "error": "Effective Date: ❌ DATE ERROR at Row 2, Column \"Effective Date\" (H2): Invalid date format '12'. Expected format: YYYY-MM-DD (e.g., 2024-12-25)",
+        "count": 1
+      },
+      {
+        "error": "Contract Owner: ❌ EMAIL ERROR at Row 2, Column \"Contract Owner\" (Y2): Invalid email format 'senioruser'. Expected format: user@domain.com",
+        "count": 1
+      }
+    ],
+    "topWarnings": []
+  }
+}

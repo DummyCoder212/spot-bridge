@@ -1,0 +1,103 @@
+{
+  "rawSheetData": [
+    {
+      "Contract name": "13398 - BrightTech",
+      "Contract Type": "13398",
+      "Counterparty name": "BrightTech Solutions",
+      "Organization Entity": "7836",
+      "Contract Value (Currency)": "8463",
+      "Effective Date (Date)": "2026-01-14",
+      "Auto-Renewal (Yes/No)": "No",
+      "Jurisdiction (Dropdown)": "Canada",
+      "Project Code (Text)": "PRJ-2024-442",
+      "Description (Paragraph)": "Master agreement for services provided.",
+      "Contract Term (Duration)": "6 Months",
+      "Applicable Regions (Multi-Select)": "LATAM",
+      "Office Address (Address)": "https://drive.google.com/file/d/1zxGeqvid7YwvubjfAw6lwCL5huSHxtTT/view?usp=drive_link"
+    },
+    {
+      "Contract name": "13431 - Acme",
+      "Contract Type": "13431",
+      "Counterparty name": "Acme Corporation",
+      "Organization Entity": "7836",
+      "Contract Value (Currency)": "109557",
+      "Effective Date (Date)": "2026-11-28",
+      "Auto-Renewal (Yes/No)": "Yes",
+      "Jurisdiction (Dropdown)": "Canada",
+      "Project Code (Text)": "PRJ-2026-124",
+      "Description (Paragraph)": "Confidentiality obligations outlined.",
+      "Contract Term (Duration)": "6 Months",
+      "Applicable Regions (Multi-Select)": "US",
+      "Office Address (Address)": "https://drive.google.com/file/d/1zxGeqvid7YwvubjfAw6lwCL5huSHxtTT/view?usp=drive_link"
+    },
+    {
+      "Contract name": "13402 - CloudReach",
+      "Contract Type": "13402",
+      "Counterparty name": "CloudReach Pvt Ltd",
+      "Organization Entity": "7836",
+      "Contract Value (Currency)": "161027",
+      "Effective Date (Date)": "2025-06-25",
+      "Auto-Renewal (Yes/No)": "No",
+      "Jurisdiction (Dropdown)": "EU",
+      "Project Code (Text)": "PRJ-2025-010",
+      "Description (Paragraph)": "Confidentiality obligations outlined.",
+      "Contract Term (Duration)": "6 Months",
+      "Applicable Regions (Multi-Select)": "US",
+      "Office Address (Address)": "https://drive.google.com/file/d/1zxGeqvid7YwvubjfAw6lwCL5huSHxtTT/view?usp=drive_link"
+    }
+  ],
+  "contract_extradata_mapping": {
+    "entity_field": {
+      "sheet_column_label": "Organization Entity",
+      "type": "dropdown",
+      "required": true,
+      "option_mapping": {
+        "SpotDraft UK": 7836,
+        "SpotDraft US": 7836,
+        "SpotDraft Singapore": 7836,
+        "SpotDraft Canada": 7836,
+        "SpotDraft India": 7837
+      }
+    },
+    "contract_type_field": {
+      "sheet_column_label": "Contract Type",
+      "type": "string",
+      "required": true,
+      "option_mapping": {
+        "Supplier Agreement": 13402,
+        "Amendment": 13430,
+        "Termination": 13402,
+        "Reseller": 13392,
+        "SaaS Agreement": 13408,
+        "SOW": 13398,
+        "MSA": 13402,
+        "Employment": 13431,
+        "NDA": 13398,
+        "Partnership": 13398,
+        "DPA": 13431
+      }
+    },
+    "unique_id_field": {
+      "sheet_column_label": "Office Address (Address)",
+      "type": "url",
+      "required": true
+    }
+  },
+  "metadata_mapping": {
+    "slug_territory": {
+      "sheet_column_label": "Jurisdiction (Dropdown)",
+      "id": "slug_territory",
+      "type": "dropdown",
+      "required": false,
+      "excel_values": ["Canada", "EU", "UK", "Singapore", "India", "US"],
+      "options": ["EMEA", "APAC"],
+      "option_mapping": {
+        "Canada": "123",
+        "EU": "EUROPE",
+        "UK": "UNITED KINGDOM",
+        "Singapore": "disneyland",
+        "India": "Heaven"
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "rawSheetData": [
+    {
+      "Contract name": "NDA - BrightTech",
+      "Contract Type": "NDA",
+      "Counterparty name": "BrightTech Solutions",
+      "Organization Entity": "SpotDraft UK",
+      "Contract Value (Currency)": "8463",
+      "Effective Date (Date)": "2026-01-14",
+      "Auto-Renewal (Yes/No)": "No",
+      "Jurisdiction (Dropdown)": "Canada",
+      "Project Code (Text)": "PRJ-2024-442",
+      "Description (Paragraph)": "Master agreement for services provided.",
+      "Contract Term (Duration)": "6 Months",
+      "Applicable Regions (Multi-Select)": "LATAM",
+      "Office Address (Address)": "APAC"
+    },
+    {
+      "Contract name": "Employment - Acme",
+      "Contract Type": "Employment",
+      "Counterparty name": "Acme Corporation",
+      "Organization Entity": "SpotDraft US",
+      "Contract Value (Currency)": "109557",
+      "Effective Date (Date)": "2026-11-28",
+      "Auto-Renewal (Yes/No)": "Yes",
+      "Jurisdiction (Dropdown)": "Canada",
+      "Project Code (Text)": "PRJ-2026-124",
+      "Description (Paragraph)": "Confidentiality obligations outlined.",
+      "Contract Term (Duration)": "6 Months",
+      "Applicable Regions (Multi-Select)": "US",
+      "Office Address (Address)": "1 Apple Park Way"
+    },
+    {
+      "Contract name": "MSA - CloudReach",
+      "Contract Type": "MSA",
+      "Counterparty name": "CloudReach Pvt Ltd",
+      "Organization Entity": "SpotDraft Singapore",
+      "Contract Value (Currency)": "161027",
+      "Effective Date (Date)": "2025-06-25",
+      "Auto-Renewal (Yes/No)": "No",
+      "Jurisdiction (Dropdown)": "EU",
+      "Project Code (Text)": "PRJ-2025-010",
+      "Description (Paragraph)": "Confidentiality obligations outlined.",
+      "Contract Term (Duration)": "6 Months",
+      "Applicable Regions (Multi-Select)": "US",
+      "Office Address (Address)": "LATAM"
+    },
+    {
+      "Contract name": "MSA - Zenith",
+      "Contract Type": "MSA",
+      "Counterparty name": "Zenith Systems",
+      "Organization Entity": "SpotDraft Canada",
+      "Contract Value (Currency)": "25238",
+      "Effective Date (Date)": "2024-03-29",
+      "Auto-Renewal (Yes/No)": "Yes",
+      "Jurisdiction (Dropdown)": "UK",
+      "Project Code (Text)": "PRJ-2025-945",
+      "Description (Paragraph)": "Supplies procurement contract.",
+      "Contract Term (Duration)": "6 Months",
+      "Applicable Regions (Multi-Select)": "APAC",
+      "Office Address (Address)": "US"
+    },
+    {
+      "Contract name": "DPA - Zevo",
+      "Contract Type": "DPA",
+      "Counterparty name": "Zevo Technologies",
+      "Organization Entity": "SpotDraft India",
+      "Contract Value (Currency)": "63766",
+      "Effective Date (Date)": "2026-01-09",
+      "Auto-Renewal (Yes/No)": "No",
+      "Jurisdiction (Dropdown)": "Canada",
+      "Project Code (Text)": "PRJ-2025-546",
+      "Description (Paragraph)": "Strategic partnership arrangement.",
+      "Contract Term (Duration)": "18 Months",
+      "Applicable Regions (Multi-Select)": "APAC",
+      "Office Address (Address)": "LATAM"
+    }
+  ],
+  "contract_extradata_mapping": {
+    "entity_field": {
+      "sheet_column_label": "Organization Entity",
+      "type": "dropdown",
+      "required": true,
+      "option_mapping": {
+        "SpotDraft UK": 7836,
+        "SpotDraft US": 7836,
+        "SpotDraft Singapore": 7836,
+        "SpotDraft Canada": 7836,
+        "SpotDraft India": 7837
+      }
+    },
+    "contract_type_field": {
+      "sheet_column_label": "Contract Type",
+      "type": "string",
+      "required": true,
+      "option_mapping": {
+        "Supplier Agreement": 13402,
+        "Amendment": 13430,
+        "Termination": 13402,
+        "Reseller": 13392,
+        "SaaS Agreement": 13408,
+        "SOW": 13398,
+        "MSA": 13402,
+        "Employment": 13431,
+        "NDA": 13398,
+        "Partnership": 13398,
+        "DPA": 13431
+      }
+    },
+    "unique_id_field": {
+      "sheet_column_label": "Office Address (Address)",
+      "type": "string",
+      "required": true
+    }
+  },
+  "metadata_mapping": {
+    "slug_territory": {
+      "sheet_column_label": "Jurisdiction (Dropdown)",
+      "id": "slug_territory",
+      "type": "dropdown",
+      "required": false,
+      "excel_values": ["Canada", "EU", "UK", "Singapore", "India", "US"],
+      "options": ["EMEA", "APAC"],
+      "option_mapping": {}
+    }
+  }
+}

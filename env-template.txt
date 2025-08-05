@@ -1,0 +1,22 @@
+# Google Drive API Configuration
+# Option 1: OAuth credentials (for token refresh)
+GOOGLE_CLIENT_ID=your_google_client_id_here
+GOOGLE_CLIENT_SECRET=your_google_client_secret_here
+GOOGLE_REFRESH_TOKEN=your_google_refresh_token_here
+
+# Option 2: Direct access token (simpler setup)
+ACCESS_TOKEN=your_google_drive_access_token_here
+
+# SpotDraft API Configuration (Direct Auth - No Access Token Required)
+SPOTDRAFT_BASE_URL=https://api.spotdraft.com/api/v2
+SPOTDRAFT_CLIENT_ID=your_spotdraft_client_id_here
+SPOTDRAFT_CLIENT_SECRET=your_spotdraft_client_secret_here
+SPOTDRAFT_USER_EMAIL=your_spotdraft_user_email_here
+
+# SpotDraft Organization Details
+SPOTDRAFT_ORG_NAME=Your Organization Name
+SPOTDRAFT_POC_FIRST_NAME=John
+SPOTDRAFT_POC_EMAIL=john.doe@yourcompany.com
+
+# Server Configuration
+PORT=3000

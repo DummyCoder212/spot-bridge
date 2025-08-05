@@ -1,0 +1,54 @@
+{
+  "id": "29e68d95-3ab7-43bb-85c1-166a8aec4b63",
+  "timestamp": "2025-08-05T13:08:27.731Z",
+  "stats": {
+    "totalRecords": 30,
+    "successCount": 26,
+    "errorCount": 4,
+    "warningCount": 0
+  },
+  "errors": [
+    {
+      "recordIndex": 10,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 12, Column \"Jurisdiction (Dropdown)\" (H12): Invalid value 'US'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 15,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 17, Column \"Jurisdiction (Dropdown)\" (H17): Invalid value 'US'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 17,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 19, Column \"Jurisdiction (Dropdown)\" (H19): Invalid value 'US'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    },
+    {
+      "recordIndex": 18,
+      "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 20, Column \"Jurisdiction (Dropdown)\" (H20): Invalid value 'US'. Valid options: EMEA, APAC",
+      "type": "record_error"
+    }
+  ],
+  "warnings": [],
+  "summary": {
+    "topErrors": [
+      {
+        "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 12, Column \"Jurisdiction (Dropdown)\" (H12): Invalid value 'US'. Valid options: EMEA, APAC",
+        "count": 1
+      },
+      {
+        "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 17, Column \"Jurisdiction (Dropdown)\" (H17): Invalid value 'US'. Valid options: EMEA, APAC",
+        "count": 1
+      },
+      {
+        "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 19, Column \"Jurisdiction (Dropdown)\" (H19): Invalid value 'US'. Valid options: EMEA, APAC",
+        "count": 1
+      },
+      {
+        "error": "Jurisdiction (Dropdown): ❌ DROPDOWN ERROR at Row 20, Column \"Jurisdiction (Dropdown)\" (H20): Invalid value 'US'. Valid options: EMEA, APAC",
+        "count": 1
+      }
+    ],
+    "topWarnings": []
+  }
+}

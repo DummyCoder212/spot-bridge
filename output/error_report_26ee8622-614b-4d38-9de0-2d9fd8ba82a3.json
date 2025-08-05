@@ -1,0 +1,16 @@
+{
+  "id": "26ee8622-614b-4d38-9de0-2d9fd8ba82a3",
+  "timestamp": "2025-08-05T13:37:00.593Z",
+  "stats": {
+    "totalRecords": 30,
+    "successCount": 30,
+    "errorCount": 0,
+    "warningCount": 0
+  },
+  "errors": [],
+  "warnings": [],
+  "summary": {
+    "topErrors": [],
+    "topWarnings": []
+  }
+}
